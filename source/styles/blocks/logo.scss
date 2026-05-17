@@ -1,0 +1,26 @@
+.logo {
+  @include font-some-params(400, 12px, 16px);
+  @include link;
+  display: flex;
+  flex-shrink: 0;
+  gap: 20px;
+  text-transform: none;
+  transition: opacity 0.3s ease-in-out;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.logo__image {
+  display: block;
+}
+
+.logo__description {
+  display: none;
+
+  @media (min-width: $desktop-width-extra) {
+    display: block;
+    max-width: 130px;
+  }
+}

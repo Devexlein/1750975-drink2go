@@ -1,0 +1,13 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header__logo {
+  padding: 12px 20px;
+
+  @media (min-width: $tablet-width) {
+    padding: 0;
+  }
+}

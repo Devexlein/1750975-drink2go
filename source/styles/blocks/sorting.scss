@@ -1,0 +1,32 @@
+.sorting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sorting__control {
+  @include font-some-params(600, 16px, 24px);
+  padding: 4px 30px 4px 10px;
+  flex-shrink: 0;
+  width: 165px;
+  appearance: none;
+  font-family: inherit;
+  font-style: inherit;
+  color: $color-primary-base;
+  border-radius: 4px;
+  border: none;
+  background-color: transparent;
+  background-image: url("../../icons/stack.svg#arrow-sort");
+  background-repeat: no-repeat;
+  background-size: 10px 10px;
+  background-position: right 10px center;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-secondary-base;
+  }
+
+  &:active {
+    background-image: url("../../icons/stack.svg#arrow-sort-open");
+  }
+}

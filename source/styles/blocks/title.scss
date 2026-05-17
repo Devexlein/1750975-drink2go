@@ -1,0 +1,10 @@
+.title {
+  @include font-some-params(700, 36px, 48px);
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+
+  @media (min-width: $tablet-width) {
+    font-size: 56px;
+    line-height: 80px;
+  }
+}

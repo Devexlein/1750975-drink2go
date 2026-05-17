@@ -1,0 +1,59 @@
+.filter__wrap {
+  margin-bottom: 30px;
+  display: flex;
+  flex-flow: column wrap;
+  gap: 30px;
+
+  @media (min-width: $tablet-width) {
+    margin-bottom: 40px;
+    flex-direction: row;
+    justify-content: center;
+  }
+}
+
+.filter__group {
+  margin: 0;
+  padding: 0;
+  border: none;
+  width: 100%;
+
+  @media (min-width: $tablet-width) {
+    max-width: 222px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    max-width: none;
+    width: 100%;
+  }
+}
+
+.filter__label {
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.filter__list {
+  @include list-reset;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.filter__buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  @media (max-width: $mobile-width-pagination) {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    justify-content: space-between;
+
+    .button {
+      width: 150px;
+    }
+  }
+}

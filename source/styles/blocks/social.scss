@@ -1,0 +1,58 @@
+.social {
+  @include center-flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.social__item {
+  width: 40px;
+  height: 40px;
+}
+
+.social__link {
+  @include center-flex;
+  min-width: 40px;
+  min-height: 40px;
+  color: inherit;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 20px;
+    height: 20px;
+    background-color: $color-disabled-base;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: 22px 22px;
+    transition: background-color 0.3s ease-in-out;
+  }
+
+  &--vk::before {
+    mask-image: url("../../icons/stack.svg#vk");
+  }
+
+  &--pinterest::before {
+    width: 22px;
+    height: 22px;
+    mask-image: url("../../icons/stack.svg#pinterest");
+  }
+
+  &--ok::before {
+    mask-image: url("../../icons/stack.svg#ok");
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-secondary-base;
+  }
+
+  &:active {
+    background-color: $color-primary-opacity;
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  &:active::before {
+    background-color: $color-primary-base;
+  }
+}

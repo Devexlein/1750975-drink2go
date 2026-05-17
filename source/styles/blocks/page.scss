@@ -1,0 +1,60 @@
+.page__body {
+  @include font-some-params;
+
+  margin: 0;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+
+  font-family: $font-primary;
+  color: $text-color-primary;
+  background-color: $color-white-base;
+}
+
+.page__header {
+  background-color: $color-white-base;
+
+  @media (min-width: $tablet-width) {
+    padding: 0 20px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    padding: 0 40px;
+    margin: 0 auto;
+    width: 1440px;
+  }
+}
+
+.page__main {
+  flex-grow: 1;
+  width: 100%;
+}
+
+.page__main .advantages {
+  padding: 50px 20px 44px;
+
+  @media (min-width: $tablet-width) {
+    padding: 50px 30px 80px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    padding: 100px 40px;
+    margin: 0 auto;
+    max-width: 1440px;
+  }
+}
+
+.page__footer {
+  padding-bottom: 25px;
+
+  @media (min-width: $tablet-width) {
+    padding: 37px 20px 30px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    padding: 34px 40px 40px;
+    margin: 0 auto;
+    width: 1440px;
+  }
+}

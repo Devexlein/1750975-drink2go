@@ -1,0 +1,11 @@
+node_modules
+build
+.idea
+.DS_Store
+*.log
+debug.log
+raw/**/*.jpg
+raw/**/*.jpeg
+raw/**/*.png
+raw/**/*.svg
+!raw/**/README.md

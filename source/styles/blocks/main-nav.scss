@@ -1,0 +1,41 @@
+.main-nav {
+  display: flex;
+
+  @media (min-width: $tablet-width) {
+    justify-content: space-between;
+    flex-basis: 79%;
+  }
+
+  @media (min-width: $desktop-width) {
+    flex-basis: 65%;
+    gap: 20px;
+  }
+}
+
+.main-nav__toggle {
+  width: 60px;
+  height: 60px;
+  order: 1;
+  border: none;
+  background-color: $color-white-base;
+  background-image: url("../../icons/stack.svg#menu-burger");
+  background-size: 16px 12px;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  &:active {
+    background-color: $color-secondary-base;
+  }
+
+  &--closed {
+    background-image: url("../../icons/stack.svg#menu-close");
+  }
+
+  @media (min-width: $tablet-width) {
+    display: none;
+  }
+}
+
+.main-nav__list {
+  @include list-reset;
+}

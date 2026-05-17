@@ -1,0 +1,64 @@
+.button {
+  padding: 8px 20px;
+  display: inline;
+  font-family: inherit;
+  font-style: inherit;
+  color: $color-white-base;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  background: $color-primary-base;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s ease-in-out, background-color 0.3s ease-in-out;
+
+  &--icon {
+    padding-left: 46px;
+    font-size: 14px;
+    line-height: 20px;
+    background-image: url("../../icons/stack.svg#add-cart");
+    background-position: left 20px center;
+    background-size: 20px 16px;
+    background-repeat: no-repeat;
+  }
+
+  &--secondary {
+    color: $color-primary-base;
+    background-color: $color-white-base;
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-primary-lighter;
+  }
+
+  &--secondary:hover,
+  &--secondary:focus-visible {
+    color: $color-white-base;
+  }
+
+  &:active {
+    background-color: $color-primary-darker;
+  }
+
+  &--secondary:active {
+    color: $color-white-base;
+  }
+
+  &:disabled,
+  &:disabled:hover,
+  &:disabled:focus-visible {
+    background-color: $color-disabled-base;
+    pointer-events: none;
+    cursor: default;
+  }
+
+  &--secondary:disabled,
+  &--secondary:disabled:hover,
+  &--secondary:disabled:focus-visible {
+    color: $color-white-base;
+    background-color: $color-disabled-light;
+  }
+}

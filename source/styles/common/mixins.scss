@@ -1,0 +1,53 @@
+@mixin font-face($family, $weight, $style, $src-woff2, $src-woff) {
+  @font-face {
+    font-family: $family;
+    font-weight: $weight;
+    font-style: $style;
+    font-display: swap;
+    src:
+      local($family),
+      $src-woff2 format("woff2"),
+      $src-woff format("woff");
+  }
+}
+
+@mixin font-some-params($font-weight: 400, $font-size: 14px, $line-height: 20px, $font-style: normal) {
+  font-weight: $font-weight;
+  font-size: $font-size;
+  line-height: $line-height;
+  font-style: $font-style;
+}
+
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin link {
+  font-family: $font-primary;
+  color: $text-color-primary;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+@mixin center-flex($justify-content: center, $direction: row) {
+  justify-content: $justify-content;
+  align-items: center;
+  display: flex;
+  flex-direction: $direction;
+}
+
+@mixin icons-mask($bg-color, $mask-image) {
+  background-color: $bg-color;
+  mask-image: $mask-image;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+@mixin bg-icon($bg-size: contain, $bg-position: center) {
+  background-position: $bg-position;
+  background-repeat: no-repeat;
+  background-size: $bg-size;
+}

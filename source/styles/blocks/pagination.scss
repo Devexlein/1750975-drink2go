@@ -1,0 +1,91 @@
+.pagination__list {
+  @include list-reset;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.pagination__item {
+  &--hidden {
+    visibility: hidden;
+  }
+}
+
+.pagination__link,
+.pagination__btn {
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  min-width: 40px;
+  height: 40px;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+
+  &[aria-current="page"] {
+    font-weight: 600;
+    color: $text-color-primary;
+    background-color: $bg-color-primary;
+    pointer-events: none;
+  }
+
+  &[aria-disabled="true"],
+  &[disabled] {
+    color: $color-white-base;
+    background-color: $color-disabled-light;
+    pointer-events: none;
+    cursor: default;
+  }
+}
+
+.pagination__btn {
+  &--prev,
+  &--next {
+    padding: 8px 20px;
+
+    @media (max-width: $mobile-width-pagination) {
+      padding: 8px;
+    }
+  }
+
+  &--prev::before,
+  &--next::before {
+    @media (max-width: $mobile-width-pagination) {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background-color: $color-primary-base;
+      mask-image: url("../../icons/stack.svg#arrow-sort");
+      mask-position: center;
+      mask-size: 10px;
+      mask-repeat: no-repeat;
+      transform: rotate(90deg);
+    }
+  }
+
+  &--next::before {
+    @media (max-width: $mobile-width-pagination) {
+      transform: rotate(-90deg);
+    }
+  }
+
+  &--prev:hover::before,
+  &--next:hover::before,
+  &--prev:focus-visible::before,
+  &--next:focus-visible::before,
+  &--prev:active::before,
+  &--next:active::before,
+  &--prev[disabled]::before,
+  &--next[disabled]::before {
+    @media (max-width: $mobile-width-pagination) {
+      background-color: $color-white-base;
+    }
+  }
+}
+
+.pagination__btn-text {
+  @media (max-width: $mobile-width-pagination) {
+    display: none;
+  }
+}

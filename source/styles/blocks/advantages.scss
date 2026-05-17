@@ -1,0 +1,28 @@
+.advantages__badge {
+  margin-bottom: 4px;
+}
+
+.advantages__title {
+  margin: 0;
+  margin-bottom: 36px;
+
+  @media (min-width: $tablet-width) {
+    margin-bottom: 60px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    margin-bottom: 80px;
+  }
+}
+
+.advantages__list {
+  @include list-reset;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px 32px;
+
+  @media (min-width: $tablet-width) {
+    gap: 30px;
+  }
+}

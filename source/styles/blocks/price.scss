@@ -1,0 +1,10 @@
+.price {
+  @include font-some-params(600,20px,32px);
+
+  &--old {
+    font-weight: 400;
+    font-size: 16px;
+    color: $color-primary-base;
+    text-decoration-line: line-through;
+  }
+}

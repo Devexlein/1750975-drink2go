@@ -1,0 +1,207 @@
+.footer {
+  @media (min-width: $tablet-width) {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: fit-content 1fr 86px;
+    gap: 10px 30px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: none;
+  }
+}
+
+.footer__wrap {
+  padding: 14px 20px 18px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid $color-secondary-base;
+
+  @media (min-width: $tablet-width) {
+    grid-area: 1 / span 3;
+    padding: 0;
+    border: none;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    grid-column: 1;
+    margin: 0;
+    flex-direction: column;
+    gap: 50px;
+    align-items: start;
+    justify-content: flex-start;
+  }
+}
+
+.footer__logo {
+  @media (min-width: $desktop-width-extra) {
+    flex-direction: column;
+    gap: 10px;
+
+    font-size: 14px;
+    line-height: 20px;
+
+    > .logo__description {
+      max-width: 300px;
+      letter-spacing: 0;
+    }
+  }
+}
+
+.footer__social {
+  @include list-reset;
+}
+
+.footer__list {
+  @include list-reset;
+  padding: 22px 20px 10px;
+  border-bottom: 1px solid $color-secondary-base;
+
+  @media (min-width: $tablet-width) {
+    padding: 0;
+    padding-top: 18px;
+    border: none;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    padding-top: 10px;
+  }
+}
+
+.footer__list:has(.footer__phone) {
+  padding-bottom: 4px;
+}
+
+.footer__item {
+  margin-bottom: 16px;
+}
+
+.footer__title {
+  @include font-some-params(700, 14px, 20px);
+  margin: 0;
+  letter-spacing: 0.02em;
+  color: $color-primary-base;
+}
+
+.footer__link {
+  @include font-some-params(500, 12px, 16px);
+  @include link;
+  transition: color, background-color 0.3s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-primary-lighter;
+  }
+
+  &:active {
+    background-color: $color-primary-darker;
+  }
+}
+
+.footer__address,
+.footer__phone {
+  @include font-some-params;
+  position: relative;
+  padding-left: 19px;
+  display: inline-block;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    display: block;
+    width: 13px;
+    height: 16px;
+  }
+}
+
+.footer__address {
+  padding-top: 4px;
+
+  &::before {
+    @include bg-icon;
+    background-image: url("../../icons/stack.svg#address");
+  }
+}
+
+.footer__phone {
+  @include link;
+  letter-spacing: 0;
+
+  &::before {
+    @include bg-icon;
+    top: 2px;
+    background-image: url("../../icons/stack.svg#phone");
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $color-primary-lighter;
+  }
+
+  &:active {
+    background-color: $color-primary-darker;
+  }
+}
+
+.footer__text {
+  margin: 0;
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: $color-disabled-base;
+
+  @media (min-width: $tablet-width) {
+    grid-area: 3 / span 3;
+    padding: 10px;
+  }
+
+  @media (min-width: $desktop-width-extra) {
+    grid-area: 2 / span 4;
+    padding: 0;
+  }
+}
+
+.footer__copyright {
+  padding-left: 4px;
+  display: flex;
+  font-size: inherit;
+  font-weight: inherit;
+  color: currentColor;
+  text-decoration: none;
+  transition: color 0.3s ease-in-out;
+
+  &:hover,
+  &:focus-visible {
+    color: $color-primary-base;
+  }
+
+  &:active {
+    color: $color-primary-darker;
+  }
+
+  &::after {
+    @include icons-mask($color-disabled-base, url("../../icons/stack.svg#logo-academy"));
+    content: "";
+    margin-left: 4px;
+    display: block;
+    width: 12px;
+    height: 16px;
+    transition: background-color 0.3s ease-in-out;
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    background-color: $color-primary-base;
+  }
+
+  &:active::after {
+    background-color: $color-primary-darker;
+  }
+}

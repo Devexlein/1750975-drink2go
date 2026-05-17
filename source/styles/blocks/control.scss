@@ -1,0 +1,120 @@
+.control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  &:has(.control__input:disabled) {
+    color: $color-disabled-light;
+    pointer-events: none;
+    cursor: auto;
+  }
+}
+
+.control__input {
+  margin: 0;
+  position: relative;
+  appearance: none;
+  flex-shrink: 0;
+  height: 24px;
+  order: -1;
+  cursor: pointer;
+  background-color: $color-disabled-base;
+  transition: background-color 0.3s ease-in-out;
+
+  &[type="radio"] {
+    width: 24px;
+    border-radius: 50%;
+    background-color: $color-white-base;
+    border: 2px solid $color-disabled-base;
+  }
+
+  &[type="checkbox"] {
+    width: 42px;
+    border-radius: 12px;
+    border: 2px solid $color-disabled-base;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background-color: $color-white-base;
+    transition: left 0.3s ease-in-out, background-color 0.3s ease-in-out, 0.3s ease-in-out, width 0.3s ease-in-out, height 0.3s ease-in-out;
+  }
+
+  &[type="radio"]::before {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &[type="checkbox"]::before {
+    top: 0;
+    left: 1px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &[type="radio"]:checked {
+    border-color: $color-primary-base;
+  }
+
+  &[type="checkbox"]:checked {
+    background-color: $color-primary-base;
+    border-color: $color-primary-base;
+  }
+
+  &[type="radio"]:checked::before {
+    width: 16px;
+    height: 16px;
+    background-color: $color-primary-base;
+  }
+
+  &[type="checkbox"]:checked::before {
+    left: 18px;
+  }
+
+  &[type="radio"]:hover,
+  &[type="radio"]:focus-visible {
+    border-color: $color-primary-base;
+  }
+
+  &[type="radio"]:hover::before,
+  &[type="radio"]:focus-visible::before {
+    width: 16px;
+    height: 16px;
+    background-color: $color-primary-opacity;
+  }
+
+  &[type="checkbox"]:hover,
+  &[type="checkbox"]:focus-visible {
+    border-color: $color-primary-base;
+    background-color: $color-primary-opacity;
+  }
+
+  &[type="radio"]:disabled {
+    border-color: $color-disabled-light;
+  }
+
+  &[type="radio"]:disabled::before {
+    background-color: $color-disabled-light;
+  }
+
+  &[type="checkbox"]:disabled {
+    background-color: $color-disabled-light;
+    border-color: $color-disabled-light;
+  }
+
+  &[type="checkbox"]:checked:disabled::before {
+    background-color: $color-disabled-base;
+  }
+}
+
+.control__label {
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+}
